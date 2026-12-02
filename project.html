@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Project title &ndash; Kayla Acosta-Galvan</title>
+  <meta name="description" content="One sentence about this project.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-specific styles. Shared styles are in style.css. */
+
+    :root {
+      --frame: #ecebe8;      /* placeholder tile color */
+      --ratio: 4 / 5;        /* photo shape: width / height */
+    }
+
+    .layout { align-items: start; }
+
+    /* Left column: stays in view while the photos scroll */
+    .side { position: sticky; top: 3rem; }
+
+    /* ---------- Photo grid ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);   /* change the 2 for more or fewer columns */
+      column-gap: 2.5rem;   /* 40px between photos side to side */
+      row-gap: 0.5rem;      /* + 32px reserved for the caption = the same 40px top to bottom */
+    }
+    figure { margin: 0; }
+
+    /* Photos are cropped to one shape so rows stay even.
+       Change --ratio to reshape them all. */
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--ratio);
+      object-fit: cover;
+      background: var(--frame);
+    }
+
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: var(--u);
+    }
+    figcaption span { color: var(--muted); white-space: nowrap; }
+
+    /* Captions appear on hover, or when a photo is tabbed to with the keyboard.
+       Their space is reserved, so nothing jumps. Touch screens can't hover,
+       so there the captions always show. */
+    @media (hover: hover) {
+      figcaption { opacity: 0; transition: opacity 0.15s; }
+      figure:hover figcaption,
+      figure:focus-visible figcaption { opacity: 1; }
+    }
+    @media (hover: none) {
+      .gallery { row-gap: 2rem; }
+    }
+    figure:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    footer { margin-top: 4.5rem; }
+
+    /* ---------- Narrow screens ---------- */
+    @media (max-width: 40rem) {
+      .layout { row-gap: 3rem; }
+      .side { position: static; }
+      .gallery { column-gap: 1rem; }
+    }
+    /* Short windows: don't pin the left column, it could get cut off */
+    @media (max-height: 40rem) {
+      .side { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="layout">
+
+      <!-- Left column: name, role, and the same dropdown menu as the home page -->
+      <aside class="side">
+        <h1><a href="index.html">Kayla Acosta-Galvan</a></h1>
+        <p class="role">Art director and advocate</p>
+
+        <!-- Same dropdown menu as the home page. When the site is online, the
+             script at the bottom refreshes it from index.html, so it stays in
+             sync and opens the section this project is listed under. If you
+             open the file straight from your computer, this copy is what shows.
+             To mark the page you're on by hand, add "open" to its <details>
+             and aria-current="true" to its link. -->
+        <nav class="menu" aria-label="Sections">
+          <details name="menu">
+            <summary>Now</summary>
+            <ul>
+              <li><a href="index.html#now-1">Current company or project</a></li>
+              <li><a href="index.html#now-2">Side project or studio</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Previously</summary>
+            <ul>
+              <li><a href="index.html#previously-1">Past employer or project one</a></li>
+              <li><a href="index.html#previously-2">Past employer or project two</a></li>
+              <li><a href="index.html#previously-3">Past employer or project three</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Art</summary>
+            <ul>
+              <li><a href="index.html#art-1">Series or piece one</a></li>
+              <li><a href="index.html#art-2">Series or piece two</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Info</summary>
+            <ul>
+              <li><a href="index.html#info-contact">Contact</a></li>
+              <li><a href="index.html#info-experience">Experience</a></li>
+              <li><a href="index.html#info-exhibitions">Exhibitions</a></li>
+              <li><a href="index.html#info-links">Links</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Bookshelf</summary>
+            <ul>
+              <li><a href="index.html#bookshelf-1">The Dispossessed</a></li>
+              <li><a href="index.html#bookshelf-2">Kitchen Confidential</a></li>
+              <li><a href="index.html#bookshelf-3">Feminist City</a></li>
+              <li><a href="index.html#bookshelf-4">The Design of Childhood</a></li>
+              <li><a href="index.html#bookshelf-5">Feminist City</a></li>
+            </ul>
+          </details>
+        </nav>
+      </aside>
+
+      <!-- Right column: photo grid.
+           To add a photo, copy a <figure> block. For each one, add the file
+           to an images folder, then replace the blank placeholder src and fill
+           in alt, for example:
+           <img src="images/photo-1.jpg" alt="Describe what's in the photo">
+           Captions stay hidden until you hover over a photo. -->
+      <div>
+        <div class="gallery">
+          <figure tabindex="0">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption>Caption one <span>Detail</span></figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption>Caption two <span>Detail</span></figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption>Caption three <span>Detail</span></figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption>Caption four <span>Detail</span></figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption>Caption five <span>Detail</span></figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+            <figcaption>Caption six <span>Detail</span></figcaption>
+          </figure>
+        </div>
+
+        <footer>&copy; 2026 Kayla Acosta-Galvan</footer>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Builds the same dropdown menu as the home page by reading index.html,
+    // so you only edit your content in one place. Each item jumps to its row
+    // on the home page. The section this project is listed under opens
+    // automatically, with this project shown in black.
+    (function () {
+      var HOME = 'index.html';   // change if this page lives in a subfolder, e.g. '../index.html'
+      var nav = document.querySelector('.menu');
+      if (!nav || !window.fetch) return;
+
+      function name(path) { return path.replace(/^.*\//, '').replace(/\.html$/, ''); }
+      var here = name(location.pathname);
+
+      fetch(HOME)
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+        .then(function (text) {
+          var doc = new DOMParser().parseFromString(text, 'text/html');
+          var wrap = document.createElement('div');
+
+          doc.querySelectorAll('section[id]').forEach(function (section) {
+            var details = document.createElement('details');
+            details.name = 'menu';
+
+            var summary = document.createElement('summary');
+            summary.textContent = section.querySelector('h2').textContent;
+            details.appendChild(summary);
+
+            var list = document.createElement('ul');
+            section.querySelectorAll(':scope > ul > li, .block[id]').forEach(function (row, i) {
+              var id = row.id || section.id + '-' + (i + 1);
+              var item = document.createElement('li');
+              var link = document.createElement('a');
+              link.href = HOME + '#' + id;
+              link.textContent = row.firstElementChild.textContent.trim();
+
+              var own = row.querySelector('a[href]');
+              if (own && here && name(own.getAttribute('href')) === here) {
+                link.setAttribute('aria-current', 'true');
+                details.open = true;
+              }
+              item.appendChild(link);
+              list.appendChild(item);
+            });
+            details.appendChild(list);
+            wrap.appendChild(details);
+          });
+
+          nav.replaceChildren(wrap);
+        })
+        .catch(function () { /* keep the menu that's already in the page */ });
+    })();
+  </script>
+</body>
+</html>

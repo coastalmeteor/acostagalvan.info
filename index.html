@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Your Name</title>
+  <meta name="description" content="Your Name is a [your role] based in [your city].">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-specific styles. Shared styles are in style.css. */
+
+    section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 3rem;
+    }
+
+    .bio p { color: var(--muted); }
+
+    /* ---------- Intro ---------- */
+    .intro {
+      grid-template-rows: 1fr auto;
+      min-height: max(24rem, calc(100svh - 9rem));
+      margin-bottom: 6rem;
+    }
+
+    /* Keyboard focus outlines for this page's own elements */
+    .cue:focus-visible,
+    .bio a:focus-visible,
+    .block a:focus-visible,
+    .rows li:has(a:focus-visible) {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    /* "Scroll for more" cue */
+    .cue {
+      grid-column: 1 / -1;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--u);
+      padding: 0.25rem var(--row-pad-x);
+      margin: 3rem 0 0 calc(var(--row-pad-x) * -1);
+      border-radius: var(--u);
+      color: var(--muted);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .cue svg { width: 1rem; height: 1rem; flex: none; }
+    .cue:hover,
+    .cue:focus-visible { background: var(--hl-bg); color: var(--text); }
+
+    /* ---------- Bio links ---------- */
+    .bio a {
+      color: var(--text);
+      padding: 0.1em 0.25em;
+      margin: 0 -0.25em;
+      border-radius: 0.3em;
+      transition: background-color 0.15s;
+    }
+    .bio a:hover { background: var(--hl-bg); }
+
+    /* ---------- Section lists ----------
+       Each row is three columns that line up down the page:
+       title | detail (role, medium, handle, author) | year */
+    .rows {
+      list-style: none;
+      margin: -0.25rem 0 0;               /* first row's text sits on the heading's baseline */
+      padding: 0;
+    }
+
+    .rows li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 7.5rem 3.5rem;
+      column-gap: 1rem;
+      align-items: baseline;
+      padding: 0.25rem var(--row-pad-x);
+      margin: 0 calc(var(--row-pad-x) * -1);
+      border-radius: var(--u);
+      scroll-margin-top: 6rem;
+      transition: background-color 0.15s;
+    }
+    .rows li .detail,
+    .rows li .year { color: var(--muted); }
+    .rows li .year { font-variant-numeric: tabular-nums; }
+
+    /* Highlight on hover, on keyboard focus, and when jumped to from the
+       menu. Text turns black, never another color. */
+    .rows li:has(a):hover,
+    .rows li:has(a:focus-visible),
+    .rows li:target { background: var(--hl-bg); }
+    .rows li:has(a):hover :is(.detail, .year),
+    .rows li:has(a:focus-visible) :is(.detail, .year),
+    .rows li:target :is(.detail, .year) { color: var(--text); }
+
+    /* The row itself shows the focus outline, so the link doesn't need its own */
+    .rows li a:focus-visible { outline: none; }
+
+    /* Make the whole row clickable, not just the title */
+    .rows li a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+    /* ---------- Info: plain text blocks ----------
+       Label, then lines, one blank line between blocks. Everything sits
+       on the 24px baseline, so there are no rows or highlights here. */
+    .block { margin-bottom: var(--line); scroll-margin-top: 6rem; }
+    .block:last-child { margin-bottom: 0; }
+    .block h3 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: 400;
+      line-height: var(--line);
+    }
+    .lines { list-style: none; margin: 0; padding: 0; }
+
+    .block a {
+      padding: 0.1em 0.25em;
+      margin: 0 -0.25em;
+      border-radius: 0.3em;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .block a.muted { color: var(--muted); }
+    .block a:hover,
+    .block a:focus-visible { background: var(--hl-bg); color: var(--text); }
+
+    /* Highlight a block when it's jumped to from the menu */
+    .block:target {
+      background: var(--hl-bg);
+      box-shadow: 0 0 0 var(--u) var(--hl-bg);
+      border-radius: var(--u);
+    }
+
+    /* ---------- Narrow screens ---------- */
+    @media (max-width: 40rem) {
+      section { row-gap: 1rem; margin-bottom: 3rem; }
+      .intro { grid-template-rows: none; min-height: 0; margin-bottom: 4.5rem; }
+      .cue { margin-top: 2rem; }
+
+      /* Title on its own line, detail and year underneath */
+      .rows li { grid-template-columns: 1fr auto; }
+      .rows li > :first-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <section class="intro">
+      <div>
+        <h1>Kayla Acosta-Galvan</h1>
+        <p class="role">Art director and advocate</p>
+
+        <!-- Built automatically from the sections below. The plain links are
+             a fallback that the script replaces with dropdowns. -->
+        <nav class="menu" aria-label="Sections">
+          <ul>
+            <li><a href="#now">Now</a></li>
+            <li><a href="#previously">Previously</a></li>
+            <li><a href="#art">Art</a></li>
+            <li><a href="#info">Info</a></li>
+            <li><a href="#bookshelf">Bookshelf</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="bio">
+        <p>
+          Currently I work at California YIMBY advocating for legislation that can end the housing crisis. I also volunteer with Streets for All on their State Communications Team as a graphic designer.
+        </p>
+        <p>
+          <a href="mailto:kayladesigning@gmail.com">Email</a>
+        </p>
+      </div>
+
+      <a class="cue" href="#now">
+        Scroll for more
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3c8 0 13 4 12 13M11.5 12.5 15 16.5l3-4"/>
+        </svg>
+      </a>
+    </section>
+
+    <section id="now">
+      <h2>Now</h2>
+      <ul class="rows">
+        <li><a href="https://example.com">Current company or project</a><span class="detail">Role</span><span class="year">2026&ndash;</span></li>
+        <li><a href="https://example.com">Side project or studio</a><span class="detail">Role</span><span class="year">2025&ndash;</span></li>
+      </ul>
+    </section>
+
+    <section id="previously">
+      <h2>Previously</h2>
+      <ul class="rows">
+        <li><a href="https://example.com">Past employer or project one</a><span class="detail">Role</span><span class="year">2024</span></li>
+        <li><a href="https://example.com">Past employer or project two</a><span class="detail">Role</span><span class="year">2022</span></li>
+        <li><a href="https://example.com">Past employer or project three</a><span class="detail">Role</span><span class="year">2020</span></li>
+      </ul>
+    </section>
+
+    <section id="art">
+      <h2>Art</h2>
+      <ul class="rows">
+        <li><a href="https://example.com">Series or piece one</a><span class="detail">Medium</span><span class="year">2026</span></li>
+        <li><a href="https://example.com">Series or piece two</a><span class="detail">Medium</span><span class="year">2025</span></li>
+      </ul>
+    </section>
+
+    <section id="info">
+      <h2>Info</h2>
+      <div>
+        <div class="block" id="info-contact">
+          <h3>Contact</h3>
+          <ul class="lines">
+            <li><a href="mailto:kayladesigning@gmail.com">kayladesigning@gmail.com</a></li>
+            <li><a class="muted" href="https://instagram.com/yourhandle">@yourhandle</a></li>
+          </ul>
+        </div>
+
+        <div class="block" id="info-experience">
+          <h3>Experience</h3>
+          <ul class="lines">
+            <li>Company one (2023 &ndash; 2026)</li>
+            <li>Company two (2021 &ndash; 2023)</li>
+            <li>Company three (2019 &ndash; 2021)</li>
+          </ul>
+        </div>
+
+        <div class="block" id="info-exhibitions">
+          <h3>Exhibitions</h3>
+          <ul class="lines">
+            <li>Gallery name, City (2022)</li>
+            <li>Gallery name, City (2022)</li>
+            <li>Gallery name, City (2021)</li>
+          </ul>
+        </div>
+
+        <div class="block" id="info-links">
+          <h3>Links</h3>
+          <ul class="lines">
+            <li><a class="muted" href="https://github.com/yourusername">GitHub</a></li>
+            <li><a class="muted" href="https://www.linkedin.com/in/yourusername">LinkedIn</a></li>
+            <li><a class="muted" href="https://example.com">A site you like</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bookshelf">
+      <h2>Bookshelf</h2>
+      <ul class="rows">
+        <li><span>The Dispossessed</span><span class="detail">Ursula K. LeGuin</span></li>
+        <li><span>Kitchen Confidential</span><span class="detail">Anthony Bourdain</span></li>
+        <li><span>Feminist City</span><span class="detail">Leslie Kern</span></li>
+        <li><span>The Design of Childhood</span><span class="detail">Alexandra Lange</span></li>
+        <li><span>Feminist City</span><span class="detail">Leslie Kern</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <div></div>
+      <footer>&copy; 2026 Your Name</footer>
+    </section>
+
+  </main>
+
+  <script>
+    // Builds the dropdown menu from the sections below, so you only edit
+    // your content once. Each dropdown item jumps to its row on the page.
+    (function () {
+      var nav = document.querySelector('.menu');
+      if (!nav) return;
+
+      var wrap = document.createElement('div');
+
+      document.querySelectorAll('section[id]').forEach(function (section) {
+        var details = document.createElement('details');
+        details.name = 'menu'; // only one dropdown open at a time
+
+        var summary = document.createElement('summary');
+        summary.textContent = section.querySelector('h2').textContent;
+        details.appendChild(summary);
+
+        var list = document.createElement('ul');
+        section.querySelectorAll(':scope > ul > li, .block[id]').forEach(function (row, i) {
+          if (!row.id) row.id = section.id + '-' + (i + 1);
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = '#' + row.id;
+          link.textContent = row.firstElementChild.textContent;
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+        details.appendChild(list);
+        wrap.appendChild(details);
+      });
+
+      nav.replaceChildren(wrap);
+    })();
+  </script>
+</body>
+</html>
