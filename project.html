@@ -31,13 +31,13 @@
 
     /* Photos are cropped to one shape so rows stay even.
        Change --ratio to reshape them all. */
-    figure img {
-      display: block;
-      width: 100%;
-      aspect-ratio: var(--ratio);
-      object-fit: cover;
-      background: var(--frame);
-    }
+   figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: contain; 
+  background: var(--frame);
+}
 
     /* Each photo is a button that opens it larger. The cursor becomes a
        magnifying glass over it. */
