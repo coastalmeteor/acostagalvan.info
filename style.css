@@ -141,3 +141,133 @@ footer { color: var(--muted); }
   body { padding-top: 3rem; }
   section, .layout { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Project pages (project.html and any pages copied from it)
+   Photo grid, enlarged-photo view, and the pinned left column.
+   To change how every project page looks, edit here once.
+   ========================================================================== */
+
+:root {
+  --frame: #ecebe8;      /* tile color behind each photo. For plain white space, use #fbfbfa */
+  --ratio: 1 / 1;        /* photo shape: width / height. Try 3 / 4 for portrait */
+}
+
+.layout { align-items: start; }
+
+/* Left column: stays in view while the photos scroll */
+.side { position: sticky; top: 3rem; }
+
+/* ---------- Photo grid ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));   /* change the 3 for more or fewer columns */
+  column-gap: 0.5rem;   /* 8px between photos side to side */
+  row-gap: 0.5rem;      /* + 32px reserved for the caption = 40px between rows */
+}
+figure { margin: 0; min-width: 0; }
+
+/* Every tile is the same shape so rows stay even. Each photo is shown whole,
+   with empty space (the --frame color) around it if its shape is different.
+   Change --ratio to reshape the tiles. Use cover instead of contain to crop. */
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: contain;
+  background: var(--frame);
+}
+
+/* Each photo is a button that opens it larger. The cursor becomes a
+   magnifying glass over it. */
+figure button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+}
+figure button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* One line, so the space reserved under each photo always fits.
+   Long captions are cut with an ellipsis (the full caption shows when enlarged). */
+figcaption {
+  margin-top: var(--u);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+figcaption span { margin-left: var(--u); color: var(--muted); }
+
+/* Captions appear on hover, or when a photo is tabbed to with the keyboard.
+   Their space is reserved, so nothing jumps. Touch screens can't hover,
+   so there the captions always show. */
+@media (hover: hover) {
+  figcaption { opacity: 0; transition: opacity 0.15s; }
+  figure:hover figcaption,
+  figure:has(button:focus-visible) figcaption { opacity: 1; }
+}
+@media (hover: none) {
+  .gallery { row-gap: 2rem; }
+}
+
+/* ---------- Enlarged photo (opens on click, closes on Esc or click outside) ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: zoom-out;
+}
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox::backdrop { background: rgba(251, 251, 250, 0.94); }
+.lightbox img {
+  display: block;
+  max-width: min(90vw, 64rem);
+  max-height: calc(100svh - 12rem);
+  object-fit: contain;
+  background: var(--frame);
+  cursor: default;
+}
+/* Placeholder tiles (no photo yet) open as a blank frame, so you can see how it works */
+.lightbox.is-blank img {
+  width: min(90vw, calc(100svh - 12rem));
+  aspect-ratio: var(--ratio);
+}
+.lightbox p { margin: var(--line) 0 0; text-align: center; }
+body:has(.lightbox[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open],
+  .lightbox[open]::backdrop { animation: lightbox-in 0.15s ease-out; }
+}
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+
+.layout footer { margin-top: 4.5rem; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 40rem) {
+  .layout { row-gap: 3rem; }
+  .side { position: static; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Short windows: don't pin the left column, it could get cut off */
+@media (max-height: 40rem) {
+  .side { position: static; }
+}
