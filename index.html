@@ -72,7 +72,7 @@
     .rows li {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 7.5rem 3.5rem;
+      grid-template-columns: 1fr 7.5rem 7rem;
       column-gap: 1rem;
       align-items: baseline;
       padding: 0.25rem var(--row-pad-x);
@@ -83,7 +83,7 @@
     }
     .rows li .detail,
     .rows li .year { color: var(--muted); }
-    .rows li .year { font-variant-numeric: tabular-nums; }
+    .rows li .year { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* Highlight on hover, on keyboard focus, and when jumped to from the
        menu. Text turns black, never another color. */
