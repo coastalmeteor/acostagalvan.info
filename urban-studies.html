@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Art Director, Contract roles &ndash; Kayla Acosta-Galvan</title>
+  <meta name="description" content="From 2018-2022 I worked freelance as an art director for a variety of projects from short films to traveling museums.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="layout">
+
+      <!-- Left column: name, role, and the same dropdown menu as the home page -->
+      <aside class="side">
+        <h1><a href="./">Kayla Acosta-Galvan</a></h1>
+        <p class="role">Art director and advocate</p>
+        <p>From 2018-2022 I worked freelance as an art director for a variety of projects from short films to traveling museums.</p>
+
+        <!-- Same dropdown menu as the home page. When the site is online, the
+             script at the bottom refreshes it from index.html, so it stays in
+             sync and opens the section this project is listed under. If you
+             open the file straight from your computer, this copy is what shows.
+             To mark the page you're on by hand, add "open" to its <details>
+             and aria-current="true" to its link. -->
+        <nav class="menu" aria-label="Sections">
+          <details name="menu">
+            <summary>Now</summary>
+            <ul>
+              <li><a href="./#now-1">California YIMBY</a></li>
+              <li><a href="./#now-2">Streets for All</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Previously</summary>
+            <ul>
+              <li><a href="./#previously-1">Digital Associate</a></li>
+              <li><a href="./#previously-2">Planning Commissioner</a></li>
+              <li><a href="./#previously-3">Contract Art Director</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Art</summary>
+            <ul>
+              <li><a href="./#art-1">Series or piece one</a></li>
+              <li><a href="./#art-2">Series or piece two</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Info</summary>
+            <ul>
+              <li><a href="./#info-contact">Contact</a></li>
+              <li><a href="./#info-experience">Education</a></li>
+              <li><a href="./#info-links">Links</a></li>
+            </ul>
+          </details>
+          <details name="menu">
+            <summary>Bookshelf</summary>
+            <ul>
+              <li><a href="./#bookshelf-1">The Dispossessed</a></li>
+              <li><a href="./#bookshelf-2">Kitchen Confidential</a></li>
+              <li><a href="./#bookshelf-3">Feminist City</a></li>
+              <li><a href="./#bookshelf-4">The Design of Childhood</a></li>
+              <li><a href="./#bookshelf-5">Feminist City</a></li>
+            </ul>
+          </details>
+        </nav>
+      </aside>
+
+      <!-- Right column: photo grid.
+           To add a photo, copy a <figure> block. For each one, add the file
+           to an images folder, then replace the blank placeholder src and fill
+           in alt, for example:
+           <img src="images/photo-1.jpg" alt="Describe what's in the photo">
+           Captions stay hidden until you hover over a photo. Clicking a photo
+           opens it larger. For a sharper enlarged version, add
+           data-full="images/photo-1-large.jpg" to the <img>. -->
+      <div>
+        <div class="gallery">
+          <figure>
+            <button type="button"><img src="images/contract/WMMW_01.jpg" alt="Weedmaps Museum of Weed hallway design"></button>
+            <figcaption>Weedmaps Museum of Weed hallway design<span>2019</span></figcaption>
+          </figure>
+          <figure>
+            <button type="button"><img src="images/contract/WMMW_06.jpg" alt="Weedmaps Museum of Weed exhition SketchUp model"></button>
+            <figcaption>Weedmaps Museum of Weed exhition SketchUp model<span>2019</span></figcaption>
+          </figure>
+          <figure>
+            <button type="button"><img src="images/contract/pm-photo-1.jpg" alt="Premenstrual Margot set design and art direction"></button>
+            <figcaption>Premenstrual Margot set design and art direction<span>2018</span></figcaption>
+          </figure>
+          <figure>
+            <button type="button"><img src="images/contract/pm-photo-2.jpg" alt="Premenstrual Margot set design and art direction"></button>
+            <figcaption>Premenstrual Margot set design and art direction<span>2018</span></figcaption>
+          </figure>
+          <figure>
+            <button type="button"><img src="images/contract/Smokey_OnlyYou_8.5x11.png" alt="Smokey the Bear illustration"></button>
+            <figcaption>Smokey the Bear illustration<span>2020</span></figcaption>
+          </figure>
+          <figure>
+            <button type="button"><img src="images/contract/VOXGIRL-11.jpg" alt="Voxgirl set design and art direction"></button>
+            <figcaption>Voxgirl set design and art direction<span>2018</span></figcaption>
+          </figure>
+        </div>
+
+        <footer>&copy; 2026 Kayla Acosta-Galvan</footer>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Enlarged photo. Esc, or a click outside the photo, closes it. -->
+  <dialog class="lightbox" aria-label="Enlarged photo">
+    <img alt="">
+    <p></p>
+  </dialog>
+
+  <script>
+    // Builds the same dropdown menu as the home page by reading index.html,
+    // so you only edit your content in one place. Each item jumps to its row
+    // on the home page. The section this project is listed under opens
+    // automatically, with this project shown in black.
+    (function () {
+      var HOME = 'index.html';   // change if this page lives in a subfolder, e.g. '../index.html'
+      var nav = document.querySelector('.menu');
+      if (!nav || !window.fetch) return;
+
+      function name(path) { return path.replace(/^.*\//, '').replace(/\.html$/, ''); }
+      var here = name(location.pathname);
+
+      fetch(HOME)
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+        .then(function (text) {
+          var doc = new DOMParser().parseFromString(text, 'text/html');
+          var wrap = document.createElement('div');
+
+          doc.querySelectorAll('section[id]').forEach(function (section) {
+            var details = document.createElement('details');
+            details.name = 'menu';
+
+            var summary = document.createElement('summary');
+            summary.textContent = section.querySelector('h2').textContent;
+            details.appendChild(summary);
+
+            var list = document.createElement('ul');
+            section.querySelectorAll(':scope > ul > li, .block[id]').forEach(function (row, i) {
+              var id = row.id || section.id + '-' + (i + 1);
+              var item = document.createElement('li');
+              var link = document.createElement('a');
+              link.href = ./ + '#' + id;
+              link.textContent = row.firstElementChild.textContent.trim();
+
+              var own = row.querySelector('a[href]');
+              if (own && here && name(own.getAttribute('href')) === here) {
+                link.setAttribute('aria-current', 'true');
+                details.open = true;
+              }
+              item.appendChild(link);
+              list.appendChild(item);
+            });
+            details.appendChild(list);
+            wrap.appendChild(details);
+          });
+
+          nav.replaceChildren(wrap);
+        })
+        .catch(function () { /* keep the menu that's already in the page */ });
+    })();
+  </script>
+  <script>
+    // Click a photo to see it larger. Esc or a click outside the photo closes it.
+    (function () {
+      var dialog = document.querySelector('.lightbox');
+      if (!dialog || !dialog.showModal) return;
+      var big = dialog.querySelector('img');
+      var text = dialog.querySelector('p');
+
+      // "Title, detail" from a figcaption
+      function captionOf(figure) {
+        var cap = figure.querySelector('figcaption');
+        if (!cap) return '';
+        var copy = cap.cloneNode(true);
+        var span = copy.querySelector('span');
+        var detail = span ? span.textContent.trim() : '';
+        if (span) span.remove();
+        return [copy.textContent.trim(), detail].filter(Boolean).join(', ');
+      }
+
+      document.querySelectorAll('.gallery figure button').forEach(function (button) {
+        var img = button.querySelector('img');
+        var figure = button.closest('figure');
+        button.setAttribute('aria-label', 'View larger: ' + (img.alt || captionOf(figure)));
+
+        button.addEventListener('click', function () {
+          var src = img.dataset.full || img.currentSrc || img.src;
+          dialog.classList.toggle('is-blank', /^data:/.test(src));   // placeholder tile: show an empty frame
+          big.src = src;
+          big.alt = img.alt;
+          text.textContent = captionOf(figure);
+          dialog.showModal();
+        });
+      });
+
+      // Clicking anywhere except the photo itself closes it
+      dialog.addEventListener('click', function (e) {
+        if (e.target !== big) dialog.close();
+      });
+      dialog.addEventListener('close', function () { big.removeAttribute('src'); dialog.classList.remove('is-blank'); });
+    })();
+  </script>
+</body>
+</html>
